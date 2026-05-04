@@ -44,7 +44,7 @@ impl NsApiClient {
 
         let payload = get_testrun::Payload {
             agent_public_key: self.auth_key.public_key(),
-            timestamp: time::UtcDateTime::now().unix_timestamp(),
+            timestamp: time::OffsetDateTime::now_utc().unix_timestamp(),
         };
         let signature = self.sign_message(&payload)?;
         let request = get_testrun::GetTestrunRequest { payload, signature };
