@@ -192,7 +192,7 @@ default-members = [
     "service-providers/network-requester",
     "tools/nymvisor",
     "nym-registration-client",
-    "tools/internal/localnet-orchestrator"
+    "tools/internal/localnet-orchestrator",
 ]
 
 exclude = ["contracts", "nym-wallet", "cpu-cycles"]
@@ -569,7 +569,11 @@ webpki-roots = "0.26"
 web-sys = "0.3.76"
 
 # for local development:
-#[patch.crates-io]
+[patch.crates-io]
+sqlx-sqlite = { git = "https://github.com/launchbadge/sqlx", branch = "main", package = "sqlx-sqlite" }
+sqlx = { git = "https://github.com/launchbadge/sqlx", branch = "main" }
+sqlx-core = { git = "https://github.com/launchbadge/sqlx", branch = "main" }
+sqlx-macros = { git = "https://github.com/launchbadge/sqlx", branch = "main" }
 #sphinx-packet = { path = "../sphinx" }
 
 # Profile settings for individual crates

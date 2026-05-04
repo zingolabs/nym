@@ -14696,3 +14696,23 @@ dependencies = [
  "url",
  "zeroize",
 ]
+
+[[patch.unused]]
+name = "sqlx"
+version = "0.9.0-alpha.1"
+source = "git+https://github.com/launchbadge/sqlx?branch=main#45ba9907a1cded7e842e43f9b00da75d86522c69"
+
+[[patch.unused]]
+name = "sqlx-core"
+version = "0.9.0-alpha.1"
+source = "git+https://github.com/launchbadge/sqlx?branch=main#45ba9907a1cded7e842e43f9b00da75d86522c69"
+
+[[patch.unused]]
+name = "sqlx-macros"
+version = "0.9.0-alpha.1"
+source = "git+https://github.com/launchbadge/sqlx?branch=main#45ba9907a1cded7e842e43f9b00da75d86522c69"
+
+[[patch.unused]]
+name = "sqlx-sqlite"
+version = "0.9.0-alpha.1"
+source = "git+https://github.com/launchbadge/sqlx?branch=main#45ba9907a1cded7e842e43f9b00da75d86522c69"
