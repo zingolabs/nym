@@ -6957,6 +6957,7 @@ dependencies = [
  "tracing-subscriber",
  "url",
  "wasmtimer",
+ "webpki-roots 0.26.11",
 ]
 
 [[package]]

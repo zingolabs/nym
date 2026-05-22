@@ -18,9 +18,36 @@ pub struct ConfigRecord {
 
 inventory::collect!(ConfigRecord);
 
+/// On Android, override reqwest's default `rustls` TLS config (which uses
+/// `rustls-platform-verifier`) with one rooted at the bundled `webpki-roots`.
+/// The platform verifier routes through Android's `CertPathValidator` and
+/// hard-fails on certs that no longer ship an OCSP responder URL (Let's
+/// Encrypt has been removing those since 2024–2025). webpki-roots performs
+/// no revocation check, which avoids the hard fail. Other platforms keep
+/// the system trust store + verifier.
+///
+/// See https://github.com/rustls/rustls-platform-verifier/pull/179 for the
+/// upstream context — there is no merged fix yet.
+#[cfg(target_os = "android")]
+fn install_android_tls_workaround(builder: ReqwestClientBuilder) -> ReqwestClientBuilder {
+    use rustls::{ClientConfig, RootCertStore};
+    let root_store = RootCertStore {
+        roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
+    };
+    let tls_config = ClientConfig::builder()
+        .with_root_certificates(root_store)
+        .with_no_client_auth();
+    builder.use_preconfigured_tls(tls_config)
+}
+
+#[cfg(not(target_os = "android"))]
+fn install_android_tls_workaround(builder: ReqwestClientBuilder) -> ReqwestClientBuilder {
+    builder
+}
+
 /// Returns the default builder with all registered configurations applied.
 pub fn default_builder() -> ReqwestClientBuilder {
-    let mut b = ReqwestClientBuilder::new();
+    let mut b = install_android_tls_workaround(ReqwestClientBuilder::new());
 
     #[cfg(feature = "debug-inventory")]
     let mut test_client = ReqwestClientBuilder::new();
